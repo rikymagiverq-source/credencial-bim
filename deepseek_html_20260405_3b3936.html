@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Credencial BIM - Especialista Modelador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fc 0%, #e9eef5 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .credential-card {
+            max-width: 780px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #1a2e3b;
+            padding: 1.5rem 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.15);
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .header-badge {
+            background: #d4af37;
+            color: #1a2e3b;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .card-body {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .credential-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7f8c8d;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipient-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f3b2c;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+            border-left: 5px solid #d4af37;
+            padding-left: 1rem;
+        }
+
+        .specialization-badge {
+            background: #f4f0e6;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #b47c2e;
+            margin-bottom: 1rem;
+        }
+
+        .specialization-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1a2e3b;
+            margin: 0.75rem 0 1rem;
+            line-height: 1.2;
+        }
+
+        .description {
+            color: #2c3e50;
+            line-height: 1.55;
+            font-size: 1rem;
+            margin: 1.2rem 0 1.8rem;
+            text-align: justify;
+        }
+
+        .card-footer {
+            background: #faf9f5;
+            padding: 1.2rem 2rem;
+            border-top: 1px solid #e9e0ce;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .qr-placeholder {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .qr-code {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 6px;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+
+        .qr-text {
+            font-size: 0.75rem;
+            color: #5a6e5a;
+        }
+
+        .verify-link {
+            color: #b47c2e;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+
+        .verify-link:hover {
+            background: #f0eada;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            .card-body {
+                padding: 1.5rem;
+            }
+            .recipient-name {
+                font-size: 1.5rem;
+            }
+            .specialization-title {
+                font-size: 1.6rem;
+            }
+            .card-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+            .qr-placeholder {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="credential-card">
+    <div class="card-header">
+        <span class="header-title"><i class="fas fa-certificate"></i> CREDENCIAL OFICIAL</span>
+        <span class="header-badge"><i class="fas fa-check-circle"></i> ACREDITADO</span>
+    </div>
+
+    <div class="card-body">
+        <div class="credential-label">ACREDITADA A:</div>
+        <div class="recipient-name">CHRISTIAN IVAN VILCHEZ TUME</div>
+        
+        <div class="specialization-badge">ESPECIALIZACIÓN</div>
+        <div class="specialization-title">Especialista Modelador BIM</div>
+        
+        <div class="description">
+            Serás capaz de realizar el modelado BIM de un proyecto de edificaciones con Revit en todas sus especialidades como estructuras, arquitectura e instalaciones (IISS, IIEE, IMM) y a partir de ello extraer mediciones, generar planos, realizar la coordinación BIM y mucho más.
+        </div>
+    </div>
+
+    <div class="card-footer">
+        <div class="qr-placeholder">
+            <div class="qr-code">
+                <canvas id="qrCanvas" width="70" height="70"></canvas>
+            </div>
+            <div class="qr-text">
+                <i class="fas fa-qrcode"></i> Escanea para verificar<br>
+                <span style="font-size: 0.65rem;">validez de la credencial</span>
+            </div>
+        </div>
+        <div>
+            <a href="#" class="verify-link" id="verifyLink">
+                <i class="fas fa-external-link-alt"></i> Ver en línea →
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // La URL a la que apunta el QR es la misma página (para que al escanear se muestre esta información)
+    const pageUrl = window.location.href;
+
+    if (pageUrl.startsWith('file://')) {
+        console.warn('⚠️ La página se está ejecutando localmente. El QR solo funcionará si subes esta página a un servidor web (GitHub Pages, Netlify, etc.).');
+    }
+
+    function drawQR(url, canvasEl, moduleSize = 4) {
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        const modules = qr.getModuleCount();
+        const size = modules * moduleSize;
+        canvasEl.width = size;
+        canvasEl.height = size;
+        const ctx = canvasEl.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#1f3b2c';
+        for (let row = 0; row < modules; row++) {
+            for (let col = 0; col < modules; col++) {
+                if (qr.isDark(row, col)) {
+                    ctx.fillRect(col * moduleSize, row * moduleSize, moduleSize, moduleSize);
+                }
+            }
+        }
+    }
+
+    const canvas = document.getElementById('qrCanvas');
+    drawQR(pageUrl, canvas, 4);
+
+    const verifyLink = document.getElementById('verifyLink');
+    verifyLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.open(pageUrl, '_blank');
+    });
+</script>
+</body>
+</html>
